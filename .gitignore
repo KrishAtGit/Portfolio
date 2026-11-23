@@ -1,0 +1,25 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.swp
+*~
+
+# Local environment & secrets (never commit these)
+.env
+.env.*
+
+# Logs & scratch
+*.log
+tmp/
+
+# Old portfolio: kept locally, never part of this repo
+/index.html
+/css/
+/js/
+/assets/

@@ -1,0 +1,698 @@
+/* ============================================================
+   welcome to my ghost town — Krish Jangra
+   ============================================================ */
+
+@font-face {
+  font-family: 'Timtastic';
+  src: url('../assets/fonts/timtastic.woff2') format('woff2');
+  font-display: swap;
+}
+
+:root {
+  --bg: #07090d;
+  --ink: #e9ecf1;
+  --ink-2: #a9b1bd;
+  --ink-3: #6f7784;
+  --line: rgba(233, 236, 241, .14);
+  --line-2: rgba(233, 236, 241, .28);
+  --ye: #2bf25a;                     /* sampled from the ye cover lettering */
+  --ye-glow: rgba(43, 242, 90, .28);
+
+  --hand: 'Timtastic', 'Reenie Beanie', 'Segoe Print', 'Bradley Hand', cursive;
+  --sans: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --gutter: clamp(16px, 4vw, 48px);
+  --max: 1240px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+h1, h2, h3, p, ol, ul, dl, dd { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+::selection { background: var(--ye); color: #05140a; }
+
+:focus-visible { outline: 2px solid var(--ye); outline-offset: 4px; border-radius: 2px; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip {
+  position: fixed; left: 16px; top: -60px; z-index: 100;
+  background: var(--ye); color: #05140a; padding: 10px 14px; font-weight: 600;
+}
+.skip:focus { top: 16px; }
+
+.wrap { width: min(100% - 2 * var(--gutter), var(--max)); margin-inline: auto; }
+
+/* ------------------------------------------------------------
+   Backdrop (fixed, full-bleed, up to 4K)
+   ------------------------------------------------------------ */
+.backdrop {
+  position: fixed; inset: 0; z-index: 0;
+  overflow: hidden;
+  background: #0b0e14 url('data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAACwBQCdASowABsAPrFMm0unJKKhurzIAOAWCWcAyUwRNeJ2x3qcom9cuzqaKOXOsqIeyv1+e4AA/ZtV/kwxQ594AzxtLYOh6bZJkbTu/uPFRRR8kXyzOkX0YsenzoaurY7R2Cixm4knim6hWrHhnqpIb+fPpipVe38ODv8qi7yyTeYbAgGI/E5P4W9FJxtmsv4AAA==') center / cover no-repeat;
+}
+/* Before the intro starts, keep the screen black (placeholder only shows if JS is off) */
+.js .backdrop { background: #000; }
+
+.backdrop-zoom { position: absolute; inset: 0; transform-origin: 50% 45%; will-change: scale; }
+.backdrop-img {
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 50%;
+}
+.backdrop-shade {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(7, 9, 13, .55), rgba(7, 9, 13, 0) 18%),
+    rgba(7, 9, 13, 1);
+  opacity: 0;
+}
+/* Fine film grain, like a phone photo pushed in the dark */
+.grain {
+  position: absolute; inset: -50%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: .07;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------
+   Nav
+   ------------------------------------------------------------ */
+.nav {
+  position: fixed; inset: 0 0 auto; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 18px var(--gutter);
+  font-size: 14px;
+}
+.nav::before {
+  content: ""; position: absolute; inset: 0 0 -30px; z-index: -1; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(7, 9, 13, .7), rgba(7, 9, 13, 0));
+}
+.nav-name { font-weight: 500; letter-spacing: .01em; }
+.nav-links { display: flex; gap: clamp(14px, 2.4vw, 30px); }
+.nav-links a { color: var(--ink-2); transition: color .25s; }
+.nav-links a:hover, .nav-name:hover { color: var(--ye); }
+@media (max-width: 640px) {
+  .nav-links a:not(.keep) { display: none; }
+}
+
+/* ------------------------------------------------------------
+   Hero
+   ------------------------------------------------------------ */
+main { position: relative; z-index: 1; }
+
+.hero {
+  position: relative;
+  min-height: 100vh; min-height: 100svh;
+  display: grid; place-items: center;
+  padding: 80px var(--gutter) 110px;
+}
+.hero-inner { margin-top: 6svh; transform-origin: 50% 60%; }
+
+.hero-title { font-weight: 400; }
+.scrawl-lines {
+  display: flex; flex-direction: column; align-items: flex-start;
+  font-family: var(--hand);
+  font-size: clamp(2.6rem, 7.2vw, 7.6rem);
+  line-height: .98;
+  color: #08100a;
+  rotate: -1.5deg;
+  text-shadow:
+    .015em .03em .03em rgba(0, 0, 0, .35),  /* contact shadow */
+    .02em .05em .14em rgba(0, 0, 0, .3);    /* soft drop shadow */
+}
+/* the cover's lazy, drifting indent */
+.scrawl-lines .line:nth-child(2) { margin-left: .9em; }
+.scrawl-lines .line:nth-child(3) { margin-left: 1.55em; }
+
+/* one translucent green highlighter block per line; the mountains show through */
+.scrawl-lines .line {
+  position: relative; isolation: isolate;
+  padding-inline: .08em;
+}
+.scrawl-lines .line::before {
+  content: "";
+  position: absolute; inset: .01em 0 .03em;
+  z-index: -1;
+  background: rgba(107, 226, 104, .82);
+  transform-origin: 0 50%;
+}
+/* Timtastic declares a 170-unit descent but "y"/"g" drop to ~350, and some
+   glyphs overhang sideways. While a letter animates it is painted on its own
+   layer sized from those metrics, which chopped off the tails until the fade
+   finished. Pad the paint box (and cancel it with negative margins) so the
+   whole glyph is inside it; layout is unchanged. */
+.scrawl-lines .ch {
+  display: inline-block; white-space: pre;
+  padding: .12em .14em .42em;
+  margin: -.12em -.14em -.42em;
+}
+
+/* the quote, up in the clouds */
+.hero-quote {
+  position: absolute; inset: clamp(84px, 14svh, 150px) var(--gutter) auto;
+  margin: 0 auto; max-width: 34em;
+  text-align: center;
+  color: #f3f5f8;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 2px 18px rgba(0, 0, 0, .45);
+}
+.hero-quote blockquote { margin: 0; }
+.hero-quote p {
+  font-size: clamp(15px, 1.45vw, 21px); font-weight: 400; letter-spacing: .01em; line-height: 1.45;
+  text-wrap: balance;
+}
+.hero-quote figcaption {
+  margin-top: 10px;
+  font-family: var(--mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase;
+  color: rgba(243, 245, 248, .88);
+}
+.hero-quote figcaption::before { content: "— "; }
+
+.hero-foot {
+  position: absolute; inset: auto var(--gutter) 24px;
+  display: flex; justify-content: center;
+  text-align: center;
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; color: var(--ink-2);
+}
+.hero-sub { text-wrap: balance; }
+.hero-sub span { color: var(--ink-3); margin-inline: .35em; }
+
+/* ---------- Intro: black → mountains → the words fade in ---------- */
+.js .backdrop-img,
+.js .scrawl-lines .ch,
+.js .scrawl-lines .line::before,
+.js .hero-foot > *,
+.js .hero-quote > *,
+.js .nav { opacity: 0; }
+
+.is-ready .backdrop-img { animation: intro-img 3.4s var(--ease) both; }
+.is-ready .scrawl-lines .line::before {
+  animation: swipe .6s cubic-bezier(.6, .05, .3, 1) both;
+  animation-delay: calc(1.15s + var(--first, 0) * 70ms);
+}
+.is-ready .scrawl-lines .ch {
+  animation: intro-ch 1.1s ease-out both;
+  animation-delay: calc(1.5s + var(--i) * 70ms);
+}
+.is-ready .hero-foot > *,
+.is-ready .nav { animation: intro-fade 1.4s ease-out both; animation-delay: var(--after, 3.4s); }
+/* the quote is the last thing to arrive */
+.is-ready .hero-quote > * { animation: intro-fade 1.8s ease-out both; animation-delay: calc(var(--after, 3.4s) + .5s); }
+.is-ready .hero-quote figcaption { animation-delay: calc(var(--after, 3.4s) + 1.1s); }
+
+@keyframes intro-img {
+  from { opacity: 0; scale: 1.08; }
+  to   { opacity: 1; scale: 1; }
+}
+@keyframes intro-ch {
+  from { opacity: 0; filter: blur(10px); translate: 0 .12em; }
+  60%  { filter: blur(0); }
+  to   { opacity: 1; filter: blur(0); translate: 0 0; }
+}
+@keyframes intro-fade { from { opacity: 0; } to { opacity: 1; } }
+/* highlighter drawn left to right */
+@keyframes swipe { from { opacity: 1; scale: 0 1; } to { opacity: 1; scale: 1 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .is-ready .backdrop-img { animation: intro-fade 1.2s ease-out both; }
+  .is-ready .scrawl-lines .ch,
+  .is-ready .scrawl-lines .line::before { animation: intro-fade .8s ease-out both; animation-delay: .6s; }
+  .is-ready .hero-foot > *, .is-ready .nav { animation-delay: 1s; }
+  .is-ready .hero-quote > *, .is-ready .hero-quote figcaption { animation-delay: 1.3s; }
+}
+
+/* ------------------------------------------------------------
+   Content wrapper: lets the mountains sink into the dark
+   ------------------------------------------------------------ */
+.content {
+  position: relative;
+  background: linear-gradient(to bottom, rgba(7, 9, 13, 0), rgba(7, 9, 13, .78) 70vh, rgba(7, 9, 13, .86) 120vh, rgba(7, 9, 13, .9));
+  padding-top: 18vh;
+}
+
+/* ------------------------------------------------------------
+   Section heads
+   ------------------------------------------------------------ */
+.kicker {
+  font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--ink-3);
+}
+.scrawl {
+  font-family: var(--hand); font-weight: 400;
+  font-size: clamp(2.6rem, 6.4vw, 5.4rem);
+  line-height: 1;
+  color: var(--ye);
+  rotate: -1.5deg;
+  margin-top: 14px;
+  text-shadow: 0 0 .4em var(--ye-glow);
+}
+.scrawl--xl { font-size: clamp(2.8rem, 8vw, 7.2rem); }
+.sec-head { margin-bottom: clamp(48px, 9vh, 96px); }
+.sec-lede { max-width: 52ch; margin-top: 22px; color: var(--ink-2); font-size: 18px; }
+
+/* ------------------------------------------------------------
+   The label (experience)
+   ------------------------------------------------------------ */
+.signed { padding-block: 6vh clamp(60px, 10vh, 120px); }
+.deal {
+  display: grid; grid-template-columns: auto 1fr auto;
+  gap: clamp(20px, 4vw, 56px); align-items: center;
+  padding: clamp(24px, 4vh, 40px) 0;
+  border-top: 1px solid var(--line);
+}
+
+/* the centre label of a record, in ye green */
+.imprint {
+  position: relative;
+  width: clamp(104px, 12vw, 156px); aspect-ratio: 1; border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--bg) 0 4.5%, rgba(0,0,0,.25) 5% 6%, transparent 6.5%),
+    radial-gradient(circle at 35% 30%, #5bff80, var(--ye) 55%, #1fc447);
+  color: #05140a;
+  box-shadow: 0 0 0 8px #111214, 0 0 0 9px rgba(255,255,255,.08), 0 0 50px var(--ye-glow);
+}
+.imprint span { position: absolute; left: 0; right: 0; text-align: center; }
+.imprint-top { top: 24%; font-weight: 600; letter-spacing: .16em; font-size: clamp(11px, 1.1vw, 14px); }
+.imprint-bottom { bottom: 22%; font-family: var(--mono); font-size: clamp(9px, .8vw, 11px); letter-spacing: .08em; opacity: .75; }
+/* Always spinning, like a record on the platter. Not tied to hover, so
+   scrolling past it never restarts or snaps the rotation. */
+@media (prefers-reduced-motion: no-preference) {
+  .imprint { animation: spin 6s linear infinite; }
+}
+
+.deal-role {
+  margin-top: 8px;
+  font-size: clamp(2rem, 4.4vw, 3.8rem);
+  font-weight: 600; letter-spacing: -.035em; line-height: 1;
+}
+.deal-co { margin-top: 10px; color: var(--ink-2); letter-spacing: .06em; }
+
+.deal { row-gap: 28px; }
+.deal-body { grid-column: 2 / -1; max-width: 760px; }
+.deal-pitch { font-size: 18px; max-width: 58ch; }
+.deal-rule {
+  margin-top: 18px;
+  font-family: var(--hand); color: var(--ye);
+  font-size: clamp(1.35rem, 2.2vw, 1.8rem); line-height: 1.15;
+  rotate: -1deg;
+  text-shadow: 0 0 .4em var(--ye-glow);
+}
+
+@media (max-width: 640px) {
+  .deal { grid-template-columns: auto 1fr; }
+  .deal .d-status { grid-column: 1 / -1; justify-self: start; }
+  .deal-body { grid-column: 1 / -1; }
+}
+
+/* ------------------------------------------------------------
+   Discography
+   ------------------------------------------------------------ */
+.disco { padding-block: 6vh 8vh; border-top: 1px solid var(--line); }
+
+.album {
+  --slide: 40%;
+  --dir: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(40px, 7vw, 110px);
+  align-items: center;
+  padding-block: clamp(56px, 12vh, 140px);
+  border-top: 1px solid var(--line);
+}
+.album--flip { --dir: -1; }
+.album--flip .album-art { order: 2; justify-self: end; }
+
+.album-art {
+  position: relative;
+  width: min(72%, 500px);
+  aspect-ratio: 1;
+  justify-self: start;
+}
+
+/* ---------- vinyl ---------- */
+.vinyl {
+  position: absolute; inset: 3%;
+  z-index: 0;
+}
+.vinyl-disc {
+  position: absolute; inset: 0; border-radius: 50%;
+  background:
+    radial-gradient(circle, #050505 0 3%, var(--label) 3.2% 30%, #0c0c0c 30.5% 32%, transparent 32.2%),
+    conic-gradient(from 20deg, transparent 0 8%, rgba(255,255,255,.10) 12%, transparent 18% 50%, rgba(255,255,255,.07) 58%, transparent 66%),
+    repeating-radial-gradient(circle, #0e0e10 0 1.5px, #1d1d21 1.5px 3px);
+  box-shadow: 0 20px 60px -20px rgba(0,0,0,.8), inset 0 0 0 1px rgba(255,255,255,.16), inset 0 0 0 6px rgba(0,0,0,.6), inset 0 0 0 7px rgba(255,255,255,.06);
+}
+.album:hover .vinyl-disc { animation: spin 3.6s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .album:hover .vinyl-disc { animation: none; } }
+@keyframes spin { to { rotate: 360deg; } }
+
+/* ---------- sleeves ---------- */
+.cover {
+  position: absolute; inset: 0; z-index: 1;
+  overflow: hidden;
+  box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .85), 0 0 0 1px rgba(255, 255, 255, .06);
+}
+
+/* LP 01 — clear case, red tape */
+.cover--lockedin {
+  background:
+    radial-gradient(120% 90% at 20% 0%, rgba(255,255,255,.08), transparent 60%),
+    linear-gradient(160deg, #1d2127, #101317 70%);
+}
+.case-spine {
+  position: absolute; inset: 0 auto 0 0; width: 9%;
+  background:
+    repeating-linear-gradient(to bottom, rgba(255,255,255,.07) 0 2px, transparent 2px 7px),
+    linear-gradient(to right, rgba(0,0,0,.45), rgba(255,255,255,.05));
+  border-right: 1px solid rgba(255,255,255,.08);
+}
+.case-cd {
+  position: absolute; inset: 9% 6% 9% 15%; border-radius: 50%;
+  background:
+    radial-gradient(circle, transparent 0 7%, rgba(255,255,255,.12) 7.5% 8.5%, transparent 9% 15%, rgba(255,255,255,.05) 15.5% 16%, transparent 16.5%),
+    conic-gradient(from 210deg, rgba(160,190,255,.08), rgba(255,170,220,.07), rgba(170,255,210,.08), rgba(255,240,170,.06), rgba(160,190,255,.08));
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.07);
+  opacity: .9;
+}
+.tape {
+  position: absolute; left: -4%; top: 11%;
+  width: 62%; height: 13%;
+  display: grid; place-items: center;
+  rotate: -3deg;
+  background:
+    linear-gradient(to bottom, rgba(255,255,255,.18), rgba(255,255,255,0) 40%, rgba(0,0,0,.12)),
+    #d42a1f;
+  clip-path: polygon(0 4%, 3% 0, 97% 2%, 100% 12%, 98% 30%, 100% 52%, 97% 74%, 100% 96%, 4% 100%, 1% 82%, 3% 60%, 0 38%, 2% 20%);
+  box-shadow: 0 4px 10px rgba(0,0,0,.35);
+}
+.tape span {
+  font-family: var(--hand); color: #120303;
+  font-size: clamp(1.1rem, 2.6vw, 2.2rem);
+  rotate: 1deg; translate: 6% 4%;
+}
+.case-gloss {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(118deg, rgba(255,255,255,.14) 0 14%, transparent 30% 64%, rgba(255,255,255,.06) 70%, transparent 80%);
+}
+
+/* LP 02 — pale sleeve, pastel seat map */
+.cover--flight {
+  background: linear-gradient(170deg, #e6e3dd, #cfcbc4);
+  color: #8b867e;
+}
+.flight-title {
+  position: absolute; left: 8%; top: 7%;
+  font-size: clamp(11px, 1.35vw, 15px); letter-spacing: .02em; font-weight: 400;
+}
+.flight-row {
+  position: absolute; right: 8%; bottom: 6%;
+  font-family: var(--mono); font-size: clamp(9px, 1vw, 11px); letter-spacing: .08em; opacity: .8;
+}
+.seatgrid {
+  position: absolute; inset: 21% 15% 15%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) .7fr repeat(3, 1fr);
+  grid-template-rows: repeat(6, 1fr);
+  gap: 7%  5%;
+}
+.seat {
+  border-radius: 22% 22% 30% 30%;
+  background: rgba(0, 0, 0, .055);
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .05);
+}
+.seat.aisle { background: none; box-shadow: none; }
+.seat.pink   { background: #f0a9b9; }
+.seat.blue   { background: #a3c4e6; }
+.seat.green  { background: #acd8a9; }
+.seat.yellow { background: #f0dc90; }
+.seat.held   { background: #e0473d; box-shadow: 0 0 0 3px rgba(224, 71, 61, .25); }
+
+/* LP 03 — nothing but black */
+.cover--untitled {
+  background: radial-gradient(130% 100% at 30% 0%, #0e0e0e, #000 60%);
+}
+.untitled-tag {
+  position: absolute; left: 7%; bottom: 6%;
+  font-family: var(--mono); font-size: 11px; letter-spacing: .12em; color: #6a6a6a;
+}
+
+/* ---------- album info ---------- */
+.album-meta {
+  font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3);
+}
+.album-meta span { margin-inline: .4em; }
+.album-title {
+  margin-top: 14px;
+  font-size: clamp(2.3rem, 4.8vw, 4.2rem);
+  font-weight: 600; letter-spacing: -.035em; line-height: 1;
+}
+.album-artist { margin-top: 10px; color: var(--ink-2); }
+.feat { color: var(--ink-3); font-weight: 400; }
+.album-pitch { margin-top: 22px; max-width: 46ch; font-size: 18px; color: var(--ink); }
+
+.tracklist { margin-top: 30px; border-top: 1px solid var(--line); }
+.tracklist li {
+  display: grid; grid-template-columns: 34px 1fr; gap: 10px;
+  padding: 14px 0; border-bottom: 1px solid var(--line);
+}
+.t-no { font-family: var(--mono); font-size: 12px; color: var(--ink-3); padding-top: 3px; transition: color .25s; }
+.t-name { font-weight: 500; }
+.t-desc { margin-top: 3px; font-size: 15px; color: var(--ink-2); }
+.tracklist li:hover .t-no { color: var(--ye); }
+
+.liner { display: flex; flex-wrap: wrap; gap: 18px 44px; margin-top: 30px; }
+.liner dt { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+.liner dd { font-size: clamp(2rem, 3.6vw, 3rem); font-weight: 600; letter-spacing: -.03em; line-height: 1.1; }
+.liner dd span { color: var(--ink-3); font-weight: 500; }
+
+.credits-line { margin-top: 24px; font-size: 14px; color: var(--ink-2); }
+.credits-line span { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin-right: .8em; }
+
+.listen {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin-top: 28px; padding: 11px 18px;
+  border: 1px solid var(--line-2); border-radius: 999px;
+  font-size: 14px; font-weight: 500;
+  transition: border-color .25s, color .25s, background-color .25s;
+}
+.listen:hover { color: var(--ye); border-color: var(--ye); background: rgba(43, 242, 90, .06); }
+
+@media (max-width: 860px) {
+  .album { --slide: 24%; --dir: 1; grid-template-columns: 1fr; gap: 48px; }
+  .album--flip .album-art { order: 0; justify-self: start; }
+  .album-art { width: min(74%, 420px); }
+}
+
+/* ------------------------------------------------------------
+   Liner notes (about)
+   ------------------------------------------------------------ */
+.notes { padding-block: clamp(90px, 18vh, 200px); border-top: 1px solid var(--line); }
+.statement {
+  margin-top: 28px; max-width: 30ch;
+  font-size: clamp(1.7rem, 3.9vw, 3.3rem);
+  font-weight: 500; letter-spacing: -.025em; line-height: 1.18;
+}
+.statement em {
+  font-family: var(--hand); font-style: normal; font-weight: 400;
+  color: var(--ye); font-size: 1.15em; letter-spacing: 0;
+}
+.statement .w { display: inline-block; }
+.notes-cols {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px clamp(32px, 5vw, 72px);
+  margin-top: clamp(48px, 8vh, 80px); max-width: 920px; color: var(--ink-2); font-size: 18px;
+}
+@media (max-width: 720px) { .notes-cols { grid-template-columns: 1fr; } }
+
+/* ------------------------------------------------------------
+   Credits (stack)
+   ------------------------------------------------------------ */
+.credits { padding-block: clamp(80px, 14vh, 160px); border-top: 1px solid var(--line); }
+.credit-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(32px, 5vw, 72px); }
+.credit-list > div { display: grid; grid-template-columns: 150px 1fr; gap: 16px; padding: 18px 0; border-top: 1px solid var(--line); }
+.credit-list dt { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); padding-top: 4px; }
+.credit-list dd { color: var(--ink); }
+@media (max-width: 860px) {
+  .credit-list { grid-template-columns: 1fr; }
+  .credit-list > div { grid-template-columns: 1fr; gap: 6px; }
+}
+
+/* ------------------------------------------------------------
+   Tour dates (education)
+   ------------------------------------------------------------ */
+.tour { padding-block: clamp(80px, 14vh, 160px); border-top: 1px solid var(--line); }
+.dates li {
+  display: grid; grid-template-columns: 210px 1fr 170px 120px; gap: 20px; align-items: baseline;
+  padding: 26px 0; border-top: 1px solid var(--line);
+}
+.dates li:last-child { border-bottom: 1px solid var(--line); }
+.d-when { font-family: var(--mono); font-size: 13px; color: var(--ink-2); }
+.d-when span { color: var(--ink-3); }
+.d-venue h3 { font-size: clamp(1.3rem, 2.4vw, 1.9rem); font-weight: 600; letter-spacing: -.02em; line-height: 1.15; }
+.d-venue p { color: var(--ink-2); margin-top: 4px; }
+.d-city { color: var(--ink-2); }
+.d-status {
+  justify-self: end;
+  font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
+  padding: 6px 10px; border: 1px solid var(--line-2); border-radius: 999px; color: var(--ink-3);
+}
+.d-status--live { color: var(--ye); border-color: rgba(43, 242, 90, .45); }
+@media (max-width: 860px) {
+  .dates li { grid-template-columns: 1fr auto; gap: 8px 16px; }
+  .dates .d-when { grid-column: 1; }
+  .dates .d-status { grid-column: 2; grid-row: 1; }
+  .dates .d-venue, .dates .d-city { grid-column: 1 / -1; }
+}
+
+/* ------------------------------------------------------------
+   Booking (contact)
+   ------------------------------------------------------------ */
+.booking { padding-block: clamp(100px, 20vh, 220px) clamp(80px, 14vh, 140px); border-top: 1px solid var(--line); }
+.status { display: inline-flex; align-items: center; gap: 10px; margin-top: 40px; color: var(--ink-2); }
+.status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ye); box-shadow: 0 0 0 4px rgba(43, 242, 90, .18); }
+.mail {
+  display: block; width: fit-content; max-width: 100%;
+  margin-top: 20px;
+  font-size: clamp(1.4rem, 4.4vw, 3.6rem); font-weight: 500; letter-spacing: -.03em;
+  overflow-wrap: anywhere;
+  background: linear-gradient(var(--ye), var(--ye)) 0 100% / 0 2px no-repeat;
+  transition: background-size .5s var(--ease), color .3s;
+}
+.mail:hover { color: var(--ye); background-size: 100% 2px; }
+.links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+.links a {
+  display: inline-flex; gap: 8px; padding: 11px 18px;
+  border: 1px solid var(--line-2); border-radius: 999px; font-size: 14px; font-weight: 500;
+  transition: border-color .25s, color .25s;
+}
+.links a:hover { color: var(--ye); border-color: var(--ye); }
+
+/* ------------------------------------------------------------
+   Footer
+   ------------------------------------------------------------ */
+.footer { padding-block: 28px 40px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-3); }
+.foot-row { display: flex; justify-content: space-between; gap: 16px; font-family: var(--mono); }
+.foot-credit { margin-top: 14px; max-width: 80ch; line-height: 1.6; }
+.foot-credit a { text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
+.foot-credit a:hover { color: var(--ink-2); }
+
+/* ============================================================
+   Scroll-driven animations (native), with progressive fallback
+   ============================================================ */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+
+    /* Hero: mountains push in and sink into the dark, words drift away */
+    .backdrop-zoom {
+      animation: bd-zoom linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 110vh;
+    }
+    .backdrop-shade {
+      animation: bd-shade linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+    .hero-inner {
+      animation: hero-out linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 75vh;
+    }
+    .hero-foot,
+    .hero-quote {
+      animation: fade-out linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 30vh;
+    }
+
+    /* Reveal blocks as they enter */
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+
+    /* Sleeves tilt up into place; the record slides out of the sleeve */
+    .album-art {
+      animation: sleeve-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+    .vinyl {
+      animation: vinyl-out linear both;
+      animation-timeline: view();
+      animation-range: entry 50% cover 55%;
+    }
+
+    /* Statement words light up line by line */
+    .statement .w {
+      animation: word-on linear both;
+      animation-timeline: view();
+      animation-range: entry 90% cover 45%;
+    }
+  }
+}
+
+@keyframes bd-zoom  { to { scale: 1.14; } }
+@keyframes bd-shade { to { opacity: .55; } }
+@keyframes hero-out { to { opacity: 0; translate: 0 -16vh; scale: .94; } }
+@keyframes fade-out { to { opacity: 0; } }
+@keyframes rise     { from { opacity: 0; translate: 0 56px; } }
+@keyframes sleeve-in { from { opacity: 0; translate: 0 90px; rotate: calc(var(--dir) * -5deg); scale: .92; } }
+@keyframes vinyl-out {
+  from { translate: 0 0; rotate: 0deg; }
+  to   { translate: calc(var(--dir) * var(--slide)) 0; rotate: calc(var(--dir) * 140deg); }
+}
+@keyframes word-on { from { opacity: .16; } }
+
+/* Fallback for browsers without scroll-driven animations (set by JS) */
+.no-sda .backdrop-zoom { scale: calc(1 + .14 * var(--p, 0)); }
+.no-sda .backdrop-shade { opacity: calc(.55 * var(--p, 0)); }
+.no-sda .hero-inner {
+  opacity: calc(1 - 1.35 * var(--p, 0));
+  translate: 0 calc(-16vh * var(--p, 0));
+}
+.no-sda .hero-foot,
+.no-sda .hero-quote { opacity: calc(1 - 3.3 * var(--p, 0)); }
+.no-sda .reveal,
+.no-sda .album-art {
+  opacity: 0; translate: 0 56px;
+  transition: opacity 1s var(--ease), translate 1s var(--ease), rotate 1s var(--ease);
+}
+.no-sda .album-art { rotate: calc(var(--dir) * -4deg); }
+.no-sda .vinyl { transition: translate 1.4s var(--ease) .25s, rotate 1.4s var(--ease) .25s; }
+.no-sda .is-in.reveal,
+.no-sda .is-in .album-art { opacity: 1; translate: 0 0; rotate: 0deg; }
+.no-sda .is-in .vinyl { translate: calc(var(--dir) * var(--slide)) 0; rotate: calc(var(--dir) * 140deg); }
+.no-sda .statement .w { opacity: .16; transition: opacity .6s ease; transition-delay: calc(var(--wi) * 28ms); }
+.no-sda .statement.is-in .w { opacity: 1; }
+
+/* Without any scroll animation (reduced motion), still show the records peeking out */
+@media (prefers-reduced-motion: reduce) {
+  .vinyl { translate: calc(var(--dir) * var(--slide) * .7) 0; }
+}

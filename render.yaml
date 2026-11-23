@@ -1,0 +1,43 @@
+# Render Blueprint: deploys ghost-town/ as a free static site on Render's CDN.
+# Docs: https://render.com/docs/blueprint-spec
+# The old site in the repo root is NOT published; only ghost-town/ is served.
+
+services:
+  - type: web
+    runtime: static
+    name: krishjangra                  # → https://krishjangra.onrender.com (if the name is free)
+    buildCommand: echo "static site, no build step"
+    staticPublishPath: ./ghost-town
+
+    headers:
+      # Caching: HTML, CSS and JS are revalidated on every visit, so edits show up as soon as they deploy.
+      - path: /
+        name: Cache-Control
+        value: no-cache
+      - path: /index.html
+        name: Cache-Control
+        value: no-cache
+      - path: /css/*
+        name: Cache-Control
+        value: no-cache
+      - path: /js/*
+        name: Cache-Control
+        value: no-cache
+      # Images, fonts and the resume are cached for a week (the 4K backdrop downloads once per visitor).
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=604800
+
+      # Basic security headers
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: Permissions-Policy
+        value: camera=(), microphone=(), geolocation=()
