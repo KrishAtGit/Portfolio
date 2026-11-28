@@ -47,6 +47,26 @@
     walk(el);
   });
 
+  /* ---------- liner notes: lyric sheet annotations ---------- */
+  const annoBtns = [...document.querySelectorAll('[data-anno]')];
+  if (annoBtns.length) {
+    const openAnno = (btn, { scroll = false } = {}) => {
+      annoBtns.forEach((b) => {
+        const on = b === btn;
+        const panel = document.getElementById(b.getAttribute('aria-controls'));
+        b.setAttribute('aria-expanded', on);
+        panel.hidden = !on;
+        panel.classList.toggle('is-entering', on);
+        if (on && scroll) {
+          const r = panel.getBoundingClientRect();
+          if (r.bottom > innerHeight || r.top < 0) panel.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
+        }
+      });
+    };
+    annoBtns.forEach((b) => b.addEventListener('click', () => openAnno(b, { scroll: true })));
+    openAnno(annoBtns[0]); // start with "lock" open so the section never reads empty
+  }
+
   /* ---------- LP 02 cover: pastel seat map ---------- */
   const SEATS = [
     'pb.|.gy',

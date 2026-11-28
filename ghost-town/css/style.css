@@ -261,7 +261,7 @@ main { position: relative; z-index: 1; }
    ------------------------------------------------------------ */
 .kicker {
   font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
-  color: var(--ink-3);
+  color: #8b93a0;  /* a step lighter than --ink-3 so section labels hold up on the backdrop */
 }
 .scrawl {
   font-family: var(--hand); font-weight: 400;
@@ -651,11 +651,73 @@ html:not(.js) .np + .np { margin-top: 40px; padding-top: 40px; border-top: 1px s
   color: var(--ye); font-size: 1.15em; letter-spacing: 0;
 }
 .statement .w { display: inline-block; }
-.notes-cols {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px clamp(32px, 5vw, 72px);
-  margin-top: clamp(48px, 8vh, 80px); max-width: 920px; color: var(--ink-2); font-size: 18px;
+/* lyric sheet: the green words open annotations */
+.anno {
+  all: unset; cursor: pointer; position: relative;
+  border-radius: 4px;
 }
-@media (max-width: 720px) { .notes-cols { grid-template-columns: 1fr; } }
+.anno em {
+  background: linear-gradient(transparent 62%, rgba(43, 242, 90, .16) 62%);
+  padding-inline: .06em;
+  transition: background .25s, color .25s, text-shadow .25s;
+}
+.anno:hover em { background: linear-gradient(transparent 52%, rgba(43, 242, 90, .3) 52%); }
+.anno[aria-expanded="true"] em {
+  background: var(--ye); color: #05140a; border-radius: 3px;
+  box-shadow: 0 0 24px var(--ye-glow);
+}
+.anno:focus-visible { outline: 2px solid var(--ye); outline-offset: 4px; }
+.anno-hint {
+  margin-top: 22px;
+  font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3);
+}
+html:not(.js) .anno-hint { display: none; }
+
+.annos { margin-top: clamp(32px, 6vh, 56px); max-width: 820px; }
+.js .annotation[hidden] { display: none; }
+html:not(.js) .annotation + .annotation { margin-top: 24px; }
+.annotation {
+  position: relative;
+  padding: clamp(22px, 3vw, 34px) clamp(22px, 3vw, 34px) clamp(22px, 3vw, 34px) clamp(26px, 3.4vw, 40px);
+  border: 1px solid var(--line); border-radius: 18px;
+  background: rgba(10, 12, 16, .55);
+  backdrop-filter: blur(6px);
+  color: var(--ink-2); font-size: 17px;
+}
+/* the annotation's highlighter bar, tying it back to the word */
+.annotation::before {
+  content: ''; position: absolute; left: -1px; top: 22px; bottom: 22px; width: 3px;
+  border-radius: 3px; background: var(--ye); box-shadow: 0 0 14px var(--ye-glow);
+}
+.annotation > p { max-width: 64ch; }
+.annotation > p + p { margin-top: 14px; }
+.annotation strong { color: var(--ink); font-weight: 500; }
+.anno-head { margin-bottom: 16px; }
+.anno-kicker { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--ye); }
+.anno-kicker span { color: var(--ink-3); }
+.anno-title {
+  margin-top: 8px;
+  font-family: var(--hand); font-weight: 400; color: var(--ye);
+  font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1; rotate: -1deg;
+  text-shadow: 0 0 .4em var(--ye-glow);
+}
+.anno-proof { display: flex; flex-wrap: wrap; gap: 14px 40px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+.anno-proof dt { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+.anno-proof dd { font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 600; letter-spacing: -.03em; line-height: 1.1; color: var(--ink); }
+.anno-proof dd span { color: var(--ink-3); font-weight: 500; }
+.anno-link {
+  display: inline-flex; gap: 6px; margin-top: 20px;
+  font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2);
+  transition: color .2s;
+}
+.anno-link:hover { color: var(--ye); }
+@media (prefers-reduced-motion: no-preference) {
+  .annotation.is-entering > * { animation: np-in .5s var(--ease) both; }
+  .annotation.is-entering > :nth-child(2) { animation-delay: .05s; }
+  .annotation.is-entering > :nth-child(3) { animation-delay: .1s; }
+  .annotation.is-entering > :nth-child(4) { animation-delay: .15s; }
+  .annotation.is-entering > :nth-child(5) { animation-delay: .2s; }
+}
 
 /* ------------------------------------------------------------
    Credits (stack)

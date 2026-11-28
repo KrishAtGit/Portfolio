@@ -300,11 +300,54 @@
       <section class="notes wrap" id="liner-notes" aria-labelledby="notes-title">
         <p class="kicker reveal" id="notes-title">03 / liner notes</p>
         <p class="statement" data-words>
-          I like the unglamorous parts of software: the <em>lock</em> that stops two people booking the same seat, the <em>cache</em> that saves a model call, the <em>test</em> that catches a daylight-saving bug before a user does.
+          I like the unglamorous parts of software: the <button class="anno" type="button" aria-expanded="false" aria-controls="anno-lock" data-anno><em>lock</em></button> that stops two people booking the same seat, the <button class="anno" type="button" aria-expanded="false" aria-controls="anno-cache" data-anno><em>cache</em></button> that saves a model call, the <button class="anno" type="button" aria-expanded="false" aria-controls="anno-test" data-anno><em>test</em></button> that catches a daylight-saving bug before a user does.
         </p>
-        <div class="notes-cols">
-          <p class="reveal">I'm a Computer Science (Honours) student at Deakin in Melbourne. I'm quick to pick up new tools and comfortable turning a loosely defined problem into a working product, from database design through to cloud deployment.</p>
-          <p class="reveal">I care about code that's clean and well tested, and about systems that behave under load. Right now I'm putting that into practice as an AI engineering intern at ALIGNED, shipping production AI agents for small businesses.</p>
+        <p class="anno-hint reveal" aria-hidden="true">tap a green word for the story behind it</p>
+
+        <div class="annos">
+          <article class="annotation" id="anno-lock" aria-labelledby="anno-lock-title">
+            <header class="anno-head">
+              <p class="anno-kicker">annotation <span>· flight seat reservation</span></p>
+              <h3 class="anno-title" id="anno-lock-title">“the lock”</h3>
+            </header>
+            <p>When fifty people grab the same seat in the same second, there is no clever way around it: one of them gets it and the rest need a clean no. I used <strong>pessimistic locking</strong> in PostgreSQL, so the seat row is locked for the length of the booking and every other request waits its turn. Optimistic locking would have meant most of those fifty requests failing and retrying against the same row.</p>
+            <p>Held seats expire on their own: a <strong>min-heap</strong> of hold deadlines (heapq plus APScheduler) evicts each one in O(log n) instead of scanning the whole table on every tick.</p>
+            <dl class="anno-proof">
+              <div><dt>simultaneous requests</dt><dd>50</dd></div>
+              <div><dt>double-bookings</dt><dd>0</dd></div>
+              <div><dt>median latency under load</dt><dd>7<span>ms</span></dd></div>
+            </dl>
+            <a class="anno-link" href="#flight">see the record <span aria-hidden="true">↑</span></a>
+          </article>
+
+          <article class="annotation" id="anno-cache" aria-labelledby="anno-cache-title">
+            <header class="anno-head">
+              <p class="anno-kicker">annotation <span>· lockedin</span></p>
+              <h3 class="anno-title" id="anno-cache-title">“the cache”</h3>
+            </header>
+            <p>LockedIn has to decide whether every page you open is study or distraction, and most pages don't need a model to answer that. The FastAPI classifier tries <strong>rules first, then a cache</strong>, and only then asks a self-hosted Llama 3.2, with a fallback if the model doesn't answer. The model call is the last resort, not the default.</p>
+            <p>The same instinct carried over to ALIGNED: <strong>prompt caching</strong> on the agents' repeated context cut model input costs by 90%.</p>
+            <dl class="anno-proof">
+              <div><dt>classification accuracy</dt><dd>96<span>%</span></dd></div>
+              <div><dt>evaluation cases</dt><dd>25</dd></div>
+              <div><dt>lower input cost at ALIGNED</dt><dd>90<span>%</span></dd></div>
+            </dl>
+            <a class="anno-link" href="#lockedin">see the record <span aria-hidden="true">↑</span></a>
+          </article>
+
+          <article class="annotation" id="anno-test" aria-labelledby="anno-test-title">
+            <header class="anno-head">
+              <p class="anno-kicker">annotation <span>· lockedin</span></p>
+              <h3 class="anno-title" id="anno-test-title">“the test”</h3>
+            </header>
+            <p>LockedIn schedules quiet hours in your local time. Twice a year that local day is 23 or 25 hours long, and a schedule that adds up hours instead of reading the clock silently drifts by one. Nobody reports that bug; they just stop trusting the app.</p>
+            <p>So scheduling, timezones and <strong>daylight saving</strong> are covered by automated tests that run on every push through GitHub Actions, before anything reaches Azure.</p>
+            <dl class="anno-proof">
+              <div><dt>automated tests in CI</dt><dd>52</dd></div>
+              <div><dt>clock changes a year</dt><dd>2</dd></div>
+            </dl>
+            <a class="anno-link" href="#lockedin">see the record <span aria-hidden="true">↑</span></a>
+          </article>
         </div>
       </section>
 
