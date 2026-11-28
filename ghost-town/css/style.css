@@ -764,7 +764,7 @@ html:not(.js) .annotation + .annotation { margin-top: 24px; }
    ------------------------------------------------------------ */
 .booking { padding-block: clamp(100px, 20vh, 220px) clamp(80px, 14vh, 140px); border-top: 1px solid var(--line); }
 .status { display: inline-flex; align-items: center; gap: 10px; margin-top: 40px; color: var(--ink-2); }
-.status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ye); box-shadow: 0 0 0 4px rgba(43, 242, 90, .18); }
+.status-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--ye); box-shadow: 0 0 0 4px rgba(43, 242, 90, .18); }
 .mail {
   display: block; width: fit-content; max-width: 100%;
   margin-top: 20px;
