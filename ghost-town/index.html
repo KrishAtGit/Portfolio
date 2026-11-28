@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>welcome to my ghost town · Krish Jangra</title>
-  <meta name="description" content="Krish Jangra is an AI engineer intern at ALIGNED and a Computer Science (Honours) student in Melbourne, building backend systems, APIs and cloud infrastructure. Selected works, presented as a discography.">
+  <meta name="description" content="Krish Jangra is an AI engineering intern at ALIGNED and a Computer Science (Honours) student in Melbourne, building backend systems, APIs and cloud infrastructure. Selected works, presented as a discography.">
   <meta name="theme-color" content="#07090d">
 
   <!-- Link previews (LinkedIn, Slack, iMessage, X). These must be absolute URLs.
@@ -14,7 +14,7 @@
   <meta property="og:site_name" content="Krish Jangra">
   <meta property="og:url" content="https://krishjangra.onrender.com/">
   <meta property="og:title" content="welcome to my ghost town · Krish Jangra">
-  <meta property="og:description" content="AI engineer intern at ALIGNED and Computer Science (Honours) student in Melbourne. Selected works, presented as a discography.">
+  <meta property="og:description" content="AI engineering intern at ALIGNED and Computer Science (Honours) student in Melbourne. Selected works, presented as a discography.">
   <meta property="og:image" content="https://krishjangra.onrender.com/assets/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -68,7 +68,7 @@
 
       <div class="hero-inner">
         <h1 class="hero-title">
-          <span class="sr-only">Welcome to my ghost town. Krish Jangra, AI engineer intern at ALIGNED.</span>
+          <span class="sr-only">Welcome to my ghost town. Krish Jangra, AI engineering intern at ALIGNED.</span>
           <span class="scrawl-lines" aria-hidden="true">
             <span class="line" data-chars>welcome to</span>
             <span class="line" data-chars>my ghost</span>
@@ -78,7 +78,7 @@
       </div>
 
       <div class="hero-foot">
-        <p class="hero-sub">Krish Jangra <span>·</span> AI Engineer Intern at ALIGNED <span>·</span> Melbourne</p>
+        <p class="hero-sub">Krish Jangra <span>·</span> AI Engineering Intern at ALIGNED <span>·</span> Melbourne</p>
       </div>
     </section>
 
@@ -91,41 +91,86 @@
         </header>
         <ol class="deals">
           <li class="deal reveal">
-            <div class="imprint" aria-hidden="true">
+            <div class="imprint" aria-hidden="true" data-imprint>
               <span class="imprint-top">ALIGNED</span>
-              <span class="imprint-bottom">℗ 2026</span>
+              <span class="imprint-bottom" data-imprint-no>℗ 2026</span>
             </div>
             <div class="deal-main">
               <p class="d-when">Nov 2026 – present</p>
-              <h3 class="deal-role">AI Engineer Intern</h3>
-              <p class="deal-co">ALIGNED</p>
+              <h3 class="deal-role">AI Engineering Intern</h3>
+              <p class="deal-co">ALIGNED · Melbourne, VIC</p>
             </div>
             <p class="d-status d-status--live">signed</p>
 
             <div class="deal-body">
-              <p class="deal-pitch">Building an AI agent that takes the repetitive back-office finance work off Australian small businesses: supplier bills in, checked, coded and drafted into their accounting software. Humans only see the exceptions.</p>
+              <p class="deal-pitch">Shipping production AI agents for Australian small businesses: three released so far, each one built on the same shared engine.</p>
+              <ul class="singles" aria-label="Agents shipped">
+                <li><span class="single-dot" style="--c:#2bf25a"></span>finance</li>
+                <li><span class="single-dot" style="--c:#9fc3e8"></span>lead qualification</li>
+                <li><span class="single-dot" style="--c:#f2c94c"></span>sales</li>
+              </ul>
               <p class="deal-rule">The model reads and drafts. Ordinary code checks the maths and makes the calls.</p>
+            </div>
 
-              <ol class="tracklist">
-                <li>
-                  <span class="t-no">01</span>
-                  <div><p class="t-name">bills in</p><p class="t-desc">Invoice pipeline: de-duplicates documents across every intake route, reads PDFs from the text layer with an image fallback, scores confidence on every field, validates totals, GST and ABN in plain code, then codes each bill from that business's own history.</p></div>
-                </li>
-                <li>
-                  <span class="t-no">02</span>
-                  <div><p class="t-name">trust issues</p><p class="t-desc">Supplier controls: an approved-supplier list, change detection on stored details (especially bank accounts) and duplicate checks, so anything unusual is held for a human before it reaches the ledger.</p></div>
-                </li>
-                <li>
-                  <span class="t-no">03</span>
-                  <div><p class="t-name">one brain</p><p class="t-desc">Shared platform: an OAuth ledger connector, PostgreSQL with pgvector and row-level tenant isolation, background jobs that survive restarts, and a run log that doubles as the audit trail behind an approvals dashboard.</p></div>
-                </li>
-                <li>
-                  <span class="t-no">04</span>
-                  <div><p class="t-name">receipts</p><p class="t-desc">Evals and cost control: automated evaluation suites, prompt-injection tests that must hold every run, prompt caching, cheap-model-first routing and hard spend limits enforced in code.</p></div>
-                </li>
-              </ol>
+            <div class="deck" data-deck>
+              <div class="deck-side">
+                <div class="deck-head">
+                  <p class="deck-kicker">side a <span>· 5 tracks</span></p>
+                  <button class="deck-play" type="button" data-deck-play aria-pressed="false">
+                    <span class="deck-play-icon" aria-hidden="true"></span><span class="deck-play-label">play all</span>
+                  </button>
+                </div>
+                <div class="deck-list" role="tablist" aria-label="ALIGNED tracklist" aria-orientation="vertical">
+                  <button class="trk" type="button" role="tab" id="trk-1" aria-controls="np-1" aria-selected="true"><span class="t-no">01</span><span class="t-name">under a minute</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="trk-bar" aria-hidden="true"></span></button>
+                  <button class="trk" type="button" role="tab" id="trk-2" aria-controls="np-2" aria-selected="false" tabindex="-1"><span class="t-no">02</span><span class="t-name">sampled</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="trk-bar" aria-hidden="true"></span></button>
+                  <button class="trk" type="button" role="tab" id="trk-3" aria-controls="np-3" aria-selected="false" tabindex="-1"><span class="t-no">03</span><span class="t-name">wired</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="trk-bar" aria-hidden="true"></span></button>
+                  <button class="trk" type="button" role="tab" id="trk-4" aria-controls="np-4" aria-selected="false" tabindex="-1"><span class="t-no">04</span><span class="t-name">cheap talk</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="trk-bar" aria-hidden="true"></span></button>
+                  <button class="trk" type="button" role="tab" id="trk-5" aria-controls="np-5" aria-selected="false" tabindex="-1"><span class="t-no">05</span><span class="t-name">fail closed</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="trk-bar" aria-hidden="true"></span></button>
+                </div>
+              </div>
 
-              <p class="credits-line"><span>produced with</span> Node.js · TypeScript · PostgreSQL · AWS Bedrock · Next.js</p>
+              <div class="deck-stage">
+                <section class="np" role="tabpanel" id="np-1" aria-labelledby="trk-1" tabindex="0">
+                  <p class="np-kicker">now playing <span>· 01 / 05</span></p>
+                  <p class="np-stat"><span data-count="95">95</span><small>%</small></p>
+                  <p class="np-stat-label">of lead responses sent within 60 seconds</p>
+                  <h4 class="np-title">under a minute</h4>
+                  <p class="np-desc">Shipped three production AI agents for Australian SMBs across finance, lead qualification and sales. A new lead hears back in under a minute, nearly every time.</p>
+                  <ul class="np-tags"><li>TypeScript</li><li>Node.js</li><li>PostgreSQL</li><li>Claude on AWS Bedrock</li></ul>
+                </section>
+                <section class="np" role="tabpanel" id="np-2" aria-labelledby="trk-2" tabindex="0">
+                  <p class="np-kicker">now playing <span>· 02 / 05</span></p>
+                  <p class="np-stat"><span data-count="40">40</span><small>% faster</small></p>
+                  <p class="np-stat-label">agent development time</p>
+                  <h4 class="np-title">sampled</h4>
+                  <p class="np-desc">A reusable node architecture: 7 of 11 nodes are shared across agents, configured through JSON Schema and kept honest with drift tests, so a new agent starts mostly built.</p>
+                  <ul class="np-tags"><li>7 / 11 nodes shared</li><li>JSON Schema</li><li>drift tests</li></ul>
+                </section>
+                <section class="np" role="tabpanel" id="np-3" aria-labelledby="trk-3" tabindex="0">
+                  <p class="np-kicker">now playing <span>· 03 / 05</span></p>
+                  <p class="np-stat"><span data-count="1200" data-sep>1,200</span><small>+</small></p>
+                  <p class="np-stat-label">integration test scenarios</p>
+                  <h4 class="np-title">wired</h4>
+                  <p class="np-desc">Event-driven integrations with verified webhooks, deduplication, durable timers and an idempotent outbox, so a retried webhook never sends the same message twice.</p>
+                  <ul class="np-tags"><li>Twilio</li><li>HubSpot</li><li>Amazon SES</li><li>Google / M365 Calendar</li></ul>
+                </section>
+                <section class="np" role="tabpanel" id="np-4" aria-labelledby="trk-4" tabindex="0">
+                  <p class="np-kicker">now playing <span>· 04 / 05</span></p>
+                  <p class="np-stat"><span data-count="90">90</span><small>% lower</small></p>
+                  <p class="np-stat-label">input cost, through prompt caching</p>
+                  <h4 class="np-title">cheap talk</h4>
+                  <p class="np-desc">Every model call goes through one Bedrock gateway with token pricing and hard spending limits. Prompt caching cuts input costs, structured outputs keep replies parseable, and fallback templates cover the rest.</p>
+                  <ul class="np-tags"><li>Bedrock gateway</li><li>spend limits</li><li>structured outputs</li></ul>
+                </section>
+                <section class="np" role="tabpanel" id="np-5" aria-labelledby="trk-5" tabindex="0">
+                  <p class="np-kicker">now playing <span>· 05 / 05</span></p>
+                  <p class="np-stat"><span data-count="0">0</span><small>/ 25</small></p>
+                  <p class="np-stat-label">prompt injections that got through</p>
+                  <h4 class="np-title">fail closed</h4>
+                  <p class="np-desc">Untrusted input is isolated from instructions and anything suspicious fails closed. Across 25 adversarial test fixtures, not one injection succeeded.</p>
+                  <ul class="np-tags"><li>isolated untrusted input</li><li>fail-closed</li><li>adversarial fixtures</li></ul>
+                </section>
+              </div>
             </div>
           </li>
         </ol>
@@ -259,7 +304,7 @@
         </p>
         <div class="notes-cols">
           <p class="reveal">I'm a Computer Science (Honours) student at Deakin in Melbourne. I'm quick to pick up new tools and comfortable turning a loosely defined problem into a working product, from database design through to cloud deployment.</p>
-          <p class="reveal">I care about code that's clean and well tested, and about systems that behave under load. Right now I'm putting that into practice as an AI engineer intern at ALIGNED, building an AI agent for small-business finance.</p>
+          <p class="reveal">I care about code that's clean and well tested, and about systems that behave under load. Right now I'm putting that into practice as an AI engineering intern at ALIGNED, shipping production AI agents for small businesses.</p>
         </div>
       </section>
 

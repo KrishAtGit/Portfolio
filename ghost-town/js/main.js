@@ -65,6 +65,117 @@
     });
   });
 
+  /* ---------- the label: a playable tracklist for the role ---------- */
+  document.querySelectorAll('[data-deck]').forEach((deck) => {
+    const tabs = [...deck.querySelectorAll('[role="tab"]')];
+    const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')));
+    const playBtn = deck.querySelector('[data-deck-play]');
+    const playLabel = playBtn && playBtn.querySelector('.deck-play-label');
+    const imprintNo = document.querySelector('[data-imprint-no]');
+    const TRACK_MS = 7000;
+    deck.style.setProperty('--track-ms', `${TRACK_MS}ms`);
+    let current = 0;
+    let timer = null;
+    let startedAt = 0;
+    let remaining = TRACK_MS;
+
+    const countUp = (el) => {
+      const to = parseFloat(el.dataset.count);
+      const dec = parseInt(el.dataset.dec || '0', 10);
+      const sep = el.hasAttribute('data-sep');
+      const fmt = (v) => (sep ? Math.round(v).toLocaleString('en-AU') : v.toFixed(dec));
+      if (reduceMotion || !to) { el.textContent = fmt(to); return; }
+      const t0 = performance.now();
+      const dur = 900;
+      const step = (now) => {
+        const k = Math.min(1, (now - t0) / dur);
+        el.textContent = fmt(to * (1 - Math.pow(1 - k, 3)));
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+
+    const select = (n, { focus = false } = {}) => {
+      current = (n + tabs.length) % tabs.length;
+      tabs.forEach((t, j) => {
+        const on = j === current;
+        t.setAttribute('aria-selected', on);
+        t.tabIndex = on ? 0 : -1;
+        panels[j].hidden = !on;
+        panels[j].classList.toggle('is-entering', on);
+      });
+      const panel = panels[current];
+      panel.querySelectorAll('[data-count]').forEach(countUp);
+      if (imprintNo) imprintNo.textContent = `side a · ${String(current + 1).padStart(2, '0')}`;
+      if (focus) tabs[current].focus();
+      // restart the progress bar animation on the newly selected track
+      const bar = tabs[current].querySelector('.trk-bar');
+      if (bar) { bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; }
+    };
+
+    const schedule = (ms) => {
+      clearTimeout(timer);
+      startedAt = performance.now();
+      remaining = ms;
+      timer = setTimeout(() => { select(current + 1); schedule(TRACK_MS); }, ms);
+    };
+    const setPlaying = (on) => {
+      deck.classList.toggle('is-playing', on);
+      deck.classList.remove('is-paused');
+      if (playBtn) playBtn.setAttribute('aria-pressed', on);
+      if (playLabel) playLabel.textContent = on ? 'pause' : 'play all';
+      if (on) schedule(TRACK_MS); else clearTimeout(timer);
+    };
+    // hold the track while someone is reading or pointing at the stage
+    const hold = () => {
+      if (!deck.classList.contains('is-playing') || deck.classList.contains('is-paused')) return;
+      clearTimeout(timer);
+      remaining = Math.max(0, remaining - (performance.now() - startedAt));
+      deck.classList.add('is-paused');
+    };
+    const resume = () => {
+      if (!deck.classList.contains('is-paused')) return;
+      deck.classList.remove('is-paused');
+      schedule(remaining);
+    };
+
+    tabs.forEach((t, j) => {
+      t.addEventListener('click', () => {
+        const wasPlaying = deck.classList.contains('is-playing');
+        select(j);
+        if (wasPlaying) setPlaying(true);
+      });
+      t.addEventListener('keydown', (e) => {
+        const keys = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
+        if (e.key in keys) { e.preventDefault(); select(current + keys[e.key], { focus: true }); }
+        else if (e.key === 'Home') { e.preventDefault(); select(0, { focus: true }); }
+        else if (e.key === 'End') { e.preventDefault(); select(tabs.length - 1, { focus: true }); }
+      });
+    });
+    if (playBtn) playBtn.addEventListener('click', () => setPlaying(!deck.classList.contains('is-playing')));
+    const stage = deck.querySelector('.deck-stage');
+    if (stage) {
+      stage.addEventListener('pointerenter', hold);
+      stage.addEventListener('pointerleave', resume);
+    }
+
+    select(0);
+    // start playing the first time the deck scrolls into view (not for reduced motion)
+    if (!reduceMotion && 'IntersectionObserver' in window) {
+      const seen = new IntersectionObserver(([e]) => {
+        if (!e.isIntersecting) return;
+        seen.disconnect();
+        select(0);
+        setPlaying(true);
+      }, { threshold: 0.45 });
+      seen.observe(deck);
+      // stop when it leaves the screen, so it's not cycling unseen
+      new IntersectionObserver(([e]) => {
+        if (!e.isIntersecting && deck.classList.contains('is-playing')) setPlaying(false);
+      }).observe(deck);
+    }
+  });
+
   /* ---------- intro: wait for the 4K backdrop + lettering, then fade in ---------- */
   const img = document.querySelector('.backdrop-img');
   let started = false;
