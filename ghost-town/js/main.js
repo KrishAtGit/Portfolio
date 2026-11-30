@@ -101,9 +101,7 @@
 
     const countUp = (el) => {
       const to = parseFloat(el.dataset.count);
-      const dec = parseInt(el.dataset.dec || '0', 10);
-      const sep = el.hasAttribute('data-sep');
-      const fmt = (v) => (sep ? Math.round(v).toLocaleString('en-AU') : v.toFixed(dec));
+      const fmt = (v) => Math.round(v).toLocaleString('en-AU'); // 1200 → "1,200"
       if (reduceMotion || !to) { el.textContent = fmt(to); return; }
       const t0 = performance.now();
       const dur = 900;
@@ -209,7 +207,7 @@
     if (img.complete) return resolve();
     img.addEventListener('load', resolve, { once: true });
     img.addEventListener('error', resolve, { once: true });
-  }).then(() => img && img.decode ? img.decode().catch(() => {}) : null);
+  }).then(() => img?.decode().catch(() => {}));
   const fontReady = document.fonts ? document.fonts.load('1em Timtastic').catch(() => {}) : Promise.resolve();
   Promise.all([imgReady, fontReady]).then(start);
   setTimeout(start, 4000); // never leave anyone staring at black

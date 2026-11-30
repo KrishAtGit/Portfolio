@@ -282,7 +282,7 @@ main { position: relative; z-index: 1; }
 .signed { padding-block: 6vh clamp(60px, 10vh, 120px); }
 .deal {
   display: grid; grid-template-columns: auto 1fr auto;
-  gap: clamp(20px, 4vw, 56px); align-items: center;
+  gap: 28px clamp(20px, 4vw, 56px); align-items: center;
   padding: clamp(24px, 4vh, 40px) 0;
   border-top: 1px solid var(--line);
 }
@@ -313,7 +313,6 @@ main { position: relative; z-index: 1; }
 }
 .deal-co { margin-top: 10px; color: var(--ink-2); letter-spacing: .06em; }
 
-.deal { row-gap: 28px; }
 .deal-body { grid-column: 2 / -1; max-width: 760px; }
 .deal-pitch { font-size: 18px; max-width: 58ch; }
 .deal-rule {
@@ -372,12 +371,9 @@ main { position: relative; z-index: 1; }
   color: var(--ink-2); font: inherit; cursor: pointer;
   transition: color .25s, padding-left .35s var(--ease);
 }
-.trk:hover { color: var(--ink); padding-left: 6px; }
-.trk:hover .t-no { color: var(--ye); }
-.trk[aria-selected="true"] { color: var(--ink); padding-left: 6px; }
-.trk[aria-selected="true"] .t-no { color: var(--ye); }
+.trk:hover, .trk[aria-selected="true"] { color: var(--ink); padding-left: 6px; }
+.trk:hover .t-no, .trk[aria-selected="true"] .t-no { color: var(--ye); }
 .trk:focus-visible { outline-offset: -2px; }
-.trk .t-name { font-weight: 500; }
 
 /* equaliser bars, only bouncing on the playing track */
 .eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; opacity: 0; transition: opacity .25s; }
@@ -400,24 +396,27 @@ main { position: relative; z-index: 1; }
 .deck.is-paused .trk[aria-selected="true"] .trk-bar { animation-play-state: paused; }
 @keyframes trk-progress { to { scale: 1 1; } }
 
-.deck-stage {
+/* glass panel shared by the now-playing stage and the liner-note annotations */
+.deck-stage, .annotation {
   position: relative;
   padding: clamp(22px, 3vw, 34px);
   border: 1px solid var(--line); border-radius: 18px;
+  background: rgba(10, 12, 16, .55);
+  backdrop-filter: blur(6px);
+}
+.deck-stage {
   background:
     radial-gradient(120% 80% at 100% 0%, rgba(43, 242, 90, .07), transparent 60%),
     rgba(10, 12, 16, .55);
-  backdrop-filter: blur(6px);
   min-height: 100%;
 }
 .np:focus-visible { outline-offset: 8px; }
-.js .np[hidden] { display: none; }
 html:not(.js) .deck-side { display: none; }
 html:not(.js) .deck { grid-template-columns: 1fr; }
 html:not(.js) .np + .np { margin-top: 40px; padding-top: 40px; border-top: 1px solid var(--line); }
 
-.np-kicker { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--ye); }
-.np-kicker span { color: var(--ink-3); }
+.np-kicker, .anno-kicker { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--ye); }
+.np-kicker span, .anno-kicker span { color: var(--ink-3); }
 .np-stat {
   margin-top: 18px;
   font-size: clamp(3.2rem, 8vw, 6rem); font-weight: 600; letter-spacing: -.045em; line-height: .95;
@@ -425,7 +424,7 @@ html:not(.js) .np + .np { margin-top: 40px; padding-top: 40px; border-top: 1px s
 }
 .np-stat small { font-size: .38em; font-weight: 500; letter-spacing: -.01em; color: var(--ink-3); margin-inline: .12em; }
 .np-stat-label { margin-top: 10px; font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
-.np-title {
+.np-title, .anno-title {
   margin-top: 26px;
   font-family: var(--hand); font-weight: 400; color: var(--ye);
   font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1; rotate: -1deg;
@@ -496,8 +495,7 @@ html:not(.js) .np + .np { margin-top: 40px; padding-top: 40px; border-top: 1px s
     repeating-radial-gradient(circle, #0e0e10 0 1.5px, #1d1d21 1.5px 3px);
   box-shadow: 0 20px 60px -20px rgba(0,0,0,.8), inset 0 0 0 1px rgba(255,255,255,.16), inset 0 0 0 6px rgba(0,0,0,.6), inset 0 0 0 7px rgba(255,255,255,.06);
 }
-.album:hover .vinyl-disc { animation: spin 3.6s linear infinite; }
-@media (prefers-reduced-motion: reduce) { .album:hover .vinyl-disc { animation: none; } }
+@media (prefers-reduced-motion: no-preference) { .album:hover .vinyl-disc { animation: spin 3.6s linear infinite; } }
 @keyframes spin { to { rotate: 360deg; } }
 
 /* ---------- sleeves ---------- */
@@ -615,21 +613,24 @@ html:not(.js) .np + .np { margin-top: 40px; padding-top: 40px; border-top: 1px s
 .tracklist li:hover .t-no { color: var(--ye); }
 
 .liner { display: flex; flex-wrap: wrap; gap: 18px 44px; margin-top: 30px; }
-.liner dt { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+.liner dt, .anno-proof dt { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
 .liner dd { font-size: clamp(2rem, 3.6vw, 3rem); font-weight: 600; letter-spacing: -.03em; line-height: 1.1; }
-.liner dd span { color: var(--ink-3); font-weight: 500; }
+.liner dd span, .anno-proof dd span { color: var(--ink-3); font-weight: 500; }
 
 .credits-line { margin-top: 24px; font-size: 14px; color: var(--ink-2); }
 .credits-line span { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin-right: .8em; }
 
-.listen {
+/* pill links: "listen on github" and the booking links */
+.listen, .links a {
   display: inline-flex; align-items: center; gap: 8px;
-  margin-top: 28px; padding: 11px 18px;
+  padding: 11px 18px;
   border: 1px solid var(--line-2); border-radius: 999px;
   font-size: 14px; font-weight: 500;
   transition: border-color .25s, color .25s, background-color .25s;
 }
-.listen:hover { color: var(--ye); border-color: var(--ye); background: rgba(43, 242, 90, .06); }
+.listen:hover, .links a:hover { color: var(--ye); border-color: var(--ye); }
+.listen { margin-top: 28px; }
+.listen:hover { background: rgba(43, 242, 90, .06); }
 
 @media (max-width: 860px) {
   .album { --slide: 24%; --dir: 1; grid-template-columns: 1fr; gap: 48px; }
@@ -674,16 +675,8 @@ html:not(.js) .np + .np { margin-top: 40px; padding-top: 40px; border-top: 1px s
 html:not(.js) .anno-hint { display: none; }
 
 .annos { margin-top: clamp(32px, 6vh, 56px); max-width: 820px; }
-.js .annotation[hidden] { display: none; }
 html:not(.js) .annotation + .annotation { margin-top: 24px; }
-.annotation {
-  position: relative;
-  padding: clamp(22px, 3vw, 34px) clamp(22px, 3vw, 34px) clamp(22px, 3vw, 34px) clamp(26px, 3.4vw, 40px);
-  border: 1px solid var(--line); border-radius: 18px;
-  background: rgba(10, 12, 16, .55);
-  backdrop-filter: blur(6px);
-  color: var(--ink-2); font-size: 17px;
-}
+.annotation { padding-left: clamp(26px, 3.4vw, 40px); color: var(--ink-2); font-size: 17px; }
 /* the annotation's highlighter bar, tying it back to the word */
 .annotation::before {
   content: ''; position: absolute; left: -1px; top: 22px; bottom: 22px; width: 3px;
@@ -693,18 +686,9 @@ html:not(.js) .annotation + .annotation { margin-top: 24px; }
 .annotation > p + p { margin-top: 14px; }
 .annotation strong { color: var(--ink); font-weight: 500; }
 .anno-head { margin-bottom: 16px; }
-.anno-kicker { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--ye); }
-.anno-kicker span { color: var(--ink-3); }
-.anno-title {
-  margin-top: 8px;
-  font-family: var(--hand); font-weight: 400; color: var(--ye);
-  font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1; rotate: -1deg;
-  text-shadow: 0 0 .4em var(--ye-glow);
-}
+.anno-title { margin-top: 8px; }
 .anno-proof { display: flex; flex-wrap: wrap; gap: 14px 40px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
-.anno-proof dt { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
 .anno-proof dd { font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 600; letter-spacing: -.03em; line-height: 1.1; color: var(--ink); }
-.anno-proof dd span { color: var(--ink-3); font-weight: 500; }
 .anno-link {
   display: inline-flex; gap: 6px; margin-top: 20px;
   font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2);
@@ -775,12 +759,6 @@ html:not(.js) .annotation + .annotation { margin-top: 24px; }
 }
 .mail:hover { color: var(--ye); background-size: 100% 2px; }
 .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
-.links a {
-  display: inline-flex; gap: 8px; padding: 11px 18px;
-  border: 1px solid var(--line-2); border-radius: 999px; font-size: 14px; font-weight: 500;
-  transition: border-color .25s, color .25s;
-}
-.links a:hover { color: var(--ye); border-color: var(--ye); }
 
 /* ------------------------------------------------------------
    Footer
