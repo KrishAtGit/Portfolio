@@ -85,6 +85,35 @@
     });
   });
 
+  /* ---------- sleeve tilt: covers lean toward the cursor (mouse/trackpad, full motion only) ---------- */
+  if (!reduceMotion && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const clamp = (v) => Math.max(-0.5, Math.min(0.5, v));
+    document.querySelectorAll('.album-art').forEach((art) => {
+      const cover = art.querySelector('.cover');
+      let tx = 0, ty = 0, x = 0, y = 0, raf = 0, last = 0;
+      // ease toward the target every frame instead of restarting a CSS transition on each pointermove
+      const tick = (now) => {
+        const k = 1 - Math.pow(0.88, Math.min(64, now - (last || now - 16)) / 16.7);
+        last = now;
+        x += (tx - x) * k;
+        y += (ty - y) * k;
+        const settled = Math.abs(tx - x) + Math.abs(ty - y) < 0.001;
+        if (settled && !tx && !ty) { cover.style.transform = ''; raf = 0; last = 0; return; }
+        cover.style.transform = `perspective(1100px) rotateX(${(-y * 14).toFixed(2)}deg) rotateY(${(x * 16).toFixed(2)}deg)`;
+        raf = settled ? 0 : requestAnimationFrame(tick);
+        if (!raf) last = 0;
+      };
+      const go = () => { if (!raf) raf = requestAnimationFrame(tick); };
+      art.addEventListener('pointermove', (e) => {
+        const r = art.getBoundingClientRect();
+        tx = clamp((e.clientX - r.left) / r.width - 0.5);
+        ty = clamp((e.clientY - r.top) / r.height - 0.5);
+        go();
+      });
+      art.addEventListener('pointerleave', () => { tx = 0; ty = 0; go(); });
+    });
+  }
+
   /* ---------- the label: a playable tracklist for the role ---------- */
   document.querySelectorAll('[data-deck]').forEach((deck) => {
     const tabs = [...deck.querySelectorAll('[role="tab"]')];

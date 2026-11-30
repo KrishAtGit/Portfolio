@@ -503,6 +503,7 @@ html:not(.js) .np + .np { margin-top: 40px; padding-top: 40px; border-top: 1px s
   position: absolute; inset: 0; z-index: 1;
   overflow: hidden;
   box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .85), 0 0 0 1px rgba(255, 255, 255, .06);
+  will-change: transform; /* tilted toward the cursor by JS */
 }
 
 /* LP 01 — clear case, red tape */
